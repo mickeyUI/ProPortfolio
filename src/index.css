@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0b0b0c;
+  --color-silver: #d9d9dc;
+}
+
+:root {
+  --orbit: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #0b0b0c;
+  color: #e8e8ea;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  transition: background-color 1100ms cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #f2f2f2;
+  color: #0b0b0c;
+}
+
+/* hide native cursor only on fine pointers (JS adds the class when the custom cursor mounts) */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [data-cursor] {
+  cursor: none;
+}
+
+/* ---------- Text reveal ---------- */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.reveal-word {
+  display: inline-block;
+  transform: translateY(112%);
+  transition: transform 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
+}
+.is-in .reveal-word {
+  transform: translateY(0);
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1000ms cubic-bezier(0.19, 1, 0.22, 1),
+    transform 1000ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+.is-in.fade-up,
+.is-in .fade-up {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Grain ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Quote fade ---------- */
+.quote-swap {
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.quote-swap.out {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.quote-swap.in {
+  opacity: 1;
+  transform: none;
+}
+.quote-swap.pre {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes scroll-hint {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-word, .fade-up { transition-duration: 1ms; }
+}
