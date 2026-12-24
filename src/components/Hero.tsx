@@ -5,6 +5,7 @@ import { Fade, SplitReveal } from "./Reveal";
 import Quotes from "./Quotes";
 import LocalTime from "./LocalTime";
 
+/** Full-viewport hero section featuring identity, social cards, parallax portrait, and cycling quotes. */
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
   const textCol = useRef<HTMLDivElement>(null);
@@ -83,27 +84,30 @@ export default function Hero() {
         <div ref={textCol} className="will-change-transform lg:col-span-5">
           <Fade
             delay={100}
-            className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400"
+            className="mb-5 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400"
           >
-            <span className="h-px w-8 bg-neutral-500" />
-            {profile.name} — Engineer
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Available for Work
           </Fade>
           <SplitReveal
             as="h1"
-            delay={250}
-            step={70}
-            text="Building at the intersection of software, *intelligence* & engineering."
-            className="text-[clamp(2.35rem,4.1vw,4.5rem)] font-light leading-[1.02] tracking-[-0.035em] text-neutral-200"
+            delay={220}
+            step={90}
+            text="Mickeyas *Andualem*"
+            className="text-[clamp(2.9rem,5.4vw,5.4rem)] font-light leading-[0.96] tracking-[-0.04em] text-neutral-100"
           />
-          <Fade delay={1100}>
-            <p className="mt-8 max-w-md text-[15px] leading-relaxed text-neutral-400 sm:text-base">
-              I’m an engineer working across software, artificial intelligence
-              and hardware — from web platforms and data systems to the firmware
-              and circuits that sense the physical world. Based in Addis Ababa,
-              building things meant to last.
+          <Fade delay={550} className="mt-5 space-y-1.5">
+            <p className="text-[1.1rem] font-light tracking-[-0.01em] text-neutral-200 sm:text-[1.25rem]">
+              Full-Stack Developer
+            </p>
+            <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-neutral-400">
+              3rd Year Software Engineering Student at WKU
             </p>
           </Fade>
-          <Fade delay={1300} className="mt-9 flex flex-wrap items-center gap-3">
+          <Fade delay={780} className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-medium text-black transition-colors duration-300 hover:bg-neutral-300"
@@ -119,6 +123,36 @@ export default function Hero() {
             >
               Get in touch
             </a>
+          </Fade>
+          <Fade delay={950} className="mt-9 grid max-w-md grid-cols-2 gap-2.5">
+            {profile.socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3.5 py-2.5 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 shrink-0 fill-neutral-300 transition-colors duration-300 group-hover:fill-white"
+                  aria-hidden="true"
+                >
+                  <path d={s.path} />
+                </svg>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[12.5px] font-medium leading-tight text-neutral-200 group-hover:text-white">
+                    {s.label}
+                  </div>
+                  <div className="truncate font-mono text-[9.5px] uppercase tracking-[0.14em] text-neutral-500">
+                    {s.sub}
+                  </div>
+                </div>
+                <span className="text-[11px] text-neutral-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white">
+                  ↗
+                </span>
+              </a>
+            ))}
           </Fade>
         </div>
 
