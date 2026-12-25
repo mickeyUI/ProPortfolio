@@ -1,7 +1,39 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "TRT Makron";
+  src: url("./assets/fonts/TRTMakron-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TRT Makron";
+  src: url("./assets/fonts/TRTMakron-Light.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TRT Makron";
+  src: url("./assets/fonts/TRTMakron-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TRT Makron";
+  src: url("./assets/fonts/TRTMakron-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "TRT Makron", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-ink: #0b0b0c;
@@ -23,9 +55,60 @@ body {
   color: #e8e8ea;
   font-family: var(--font-sans);
   font-weight: 300;
+  letter-spacing: 0.012em;
   transition: background-color 1100ms cubic-bezier(0.4, 0, 0.2, 1);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+.hero-type {
+  font-family: "TRT Makron", var(--font-sans);
+}
+
+.hero-type h1 {
+  letter-spacing: 0.025em;
+}
+
+.project-detail-text {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.project-detail-page {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.project-detail-page h1 {
+  font-family: "TRT Makron", ui-sans-serif, system-ui, sans-serif;
+}
+
+.about-section {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.about-section h2 {
+  font-family: "TRT Makron", ui-sans-serif, system-ui, sans-serif;
+}
+
+.about-section h2 .reveal-word.font-serif {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+}
+
+.about-section .about-heading-sans,
+.about-section .about-heading-sans .reveal-word {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+}
+
+.contact-section h2,
+.contact-section h2 .reveal-word {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-style: normal !important;
+}
+
+.hero-type .reveal-word.font-serif {
+  font-family: "TRT Makron", var(--font-sans);
+  font-style: normal;
 }
 
 ::selection {

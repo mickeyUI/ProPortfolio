@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import portrait from "../assets/portrait.jpg";
-import { interests, profile } from "../data";
+import { profile } from "../data";
 import { Fade, SplitReveal } from "./Reveal";
 import Quotes from "./Quotes";
 import LocalTime from "./LocalTime";
@@ -77,7 +77,7 @@ export default function Hero() {
       id="home"
       ref={section}
       data-tone="#0c0c0d"
-      className="relative z-10 flex min-h-[100svh] flex-col px-5 pb-8 pt-28 sm:px-8 lg:px-12 lg:pt-32"
+      className="hero-type relative z-10 flex min-h-[100svh] flex-col px-5 pb-8 pt-28 sm:px-8 lg:px-12 lg:pt-32"
     >
       <div className="mx-auto grid w-full max-w-[1500px] flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         {/* ── Text ── */}
@@ -99,15 +99,18 @@ export default function Hero() {
             text="Mickeyas *Andualem*"
             className="text-[clamp(2.9rem,5.4vw,5.4rem)] font-light leading-[0.96] tracking-[-0.04em] text-neutral-100"
           />
-          <Fade delay={550} className="mt-5 space-y-1.5">
+          <Fade delay={550} className="mt-8 space-y-2">
             <p className="text-[1.1rem] font-light tracking-[-0.01em] text-neutral-200 sm:text-[1.25rem]">
               Full-Stack Developer
             </p>
             <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-neutral-400">
               3rd Year Software Engineering Student at WKU
             </p>
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-neutral-500">
+              Based in {profile.location}
+            </p>
           </Fade>
-          <Fade delay={780} className="mt-8 flex flex-wrap items-center gap-3">
+          <Fade delay={780} className="mt-12 flex flex-wrap items-center gap-3">
             <a
               href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-medium text-black transition-colors duration-300 hover:bg-neutral-300"
@@ -124,40 +127,13 @@ export default function Hero() {
               Get in touch
             </a>
           </Fade>
-          <Fade delay={950} className="mt-9 grid max-w-md grid-cols-2 gap-2.5">
-            {profile.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3.5 py-2.5 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.06]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 shrink-0 fill-neutral-300 transition-colors duration-300 group-hover:fill-white"
-                  aria-hidden="true"
-                >
-                  <path d={s.path} />
-                </svg>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[12.5px] font-medium leading-tight text-neutral-200 group-hover:text-white">
-                    {s.label}
-                  </div>
-                  <div className="truncate font-mono text-[9.5px] uppercase tracking-[0.14em] text-neutral-500">
-                    {s.sub}
-                  </div>
-                </div>
-                <span className="text-[11px] text-neutral-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </Fade>
         </div>
 
         {/* ── Portrait ── */}
-        <div ref={portraitCol} className="will-change-transform lg:col-span-4">
+        <div
+          ref={portraitCol}
+          className="will-change-transform lg:relative lg:left-[30%] lg:col-span-4"
+        >
           <Fade
             delay={400}
             className="relative mx-auto w-full max-w-[460px] lg:max-w-none"
@@ -170,24 +146,14 @@ export default function Hero() {
                 className="h-full w-full object-cover grayscale contrast-[1.05]"
                 style={{ transform: "scale(1.07)" }}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-300">
-                <span>Fig. 01 — Portrait</span>
-                <span>{profile.coords}</span>
-              </div>
             </div>
-            {/* crop marks */}
-            <span className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 border-l border-t border-white/40" />
-            <span className="pointer-events-none absolute -right-2 -top-2 h-4 w-4 border-r border-t border-white/40" />
-            <span className="pointer-events-none absolute -bottom-2 -left-2 h-4 w-4 border-b border-l border-white/40" />
-            <span className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-white/40" />
           </Fade>
         </div>
 
         {/* ── Quotes ── */}
         <div
           ref={quoteCol}
-          className="will-change-transform lg:col-span-3 lg:self-end lg:pb-6"
+          className="relative top-6 z-20 will-change-transform lg:-left-[20%] lg:top-40 lg:w-[120%] lg:col-span-3 lg:self-end lg:pb-6"
         >
           <Quotes />
         </div>
@@ -196,21 +162,13 @@ export default function Hero() {
       {/* ── Metadata strip ── */}
       <div
         ref={meta}
-        className="mx-auto mt-12 grid w-full max-w-[1500px] grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-neutral-500 md:grid-cols-4"
+        className="mx-auto mt-12 flex w-full max-w-[1500px] items-end justify-end font-mono text-[10.5px] uppercase tracking-[0.18em] text-neutral-500"
       >
-        <div>
-          <div className="mb-1.5 text-neutral-600">Based in</div>
-          <div className="text-neutral-300">{profile.location}</div>
-        </div>
-        <div>
+        <div className="text-right">
           <div className="mb-1.5 text-neutral-600">Local time</div>
           <LocalTime className="text-neutral-300" />
         </div>
-        <div>
-          <div className="mb-1.5 text-neutral-600">Interests</div>
-          <div className="text-neutral-300">{interests.join(" · ")}</div>
-        </div>
-        <div className="flex items-end justify-between md:justify-end md:gap-4">
+        <div className="ml-8 flex items-end gap-4">
           <span>Scroll</span>
           <span className="relative block h-8 w-px overflow-hidden bg-white/15">
             <span

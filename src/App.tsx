@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { projects } from "./data";
 import Nav from "./components/Nav";
 import ScrollProgress from "./components/ScrollProgress";
 import Cursor from "./components/Cursor";
@@ -6,10 +7,35 @@ import Scene from "./components/Scene";
 import Hero from "./components/Hero";
 import OrbitSection from "./components/OrbitSection";
 import Work from "./components/Work";
+import ProjectDetail from "./components/ProjectDetail";
 import About from "./components/About";
 import Contact from "./components/Contact";
 
 export default function App() {
+  const [projectId, setProjectId] = useState<string | null>(() => {
+    const match = window.location.pathname.match(/^\/projects\/([^/]+)/);
+    return match?.[1] ?? null;
+  });
+
+  useEffect(() => {
+    const onPopState = () => {
+      const match = window.location.pathname.match(/^\/projects\/([^/]+)/);
+      setProjectId(match?.[1] ?? null);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const openProject = (id: string) => {
+    window.history.pushState({}, "", `/projects/${id}`);
+    setProjectId(id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const selectedProject = projectId
+    ? projects.find((project) => project.id === projectId)
+    : undefined;
+
   // Section transitions: the page background subtly shifts as each section crosses mid-screen.
   useEffect(() => {
     const onScroll = () => {
@@ -37,13 +63,22 @@ export default function App() {
       <ScrollProgress />
       <Cursor />
       <Scene />
-      <Nav />
+      {!selectedProject && <Nav />}
       <main className="relative">
-        <Hero />
-        <OrbitSection />
-        <Work />
-        <About />
-        <Contact />
+        {selectedProject ? (
+          <ProjectDetail
+            project={selectedProject}
+            onNavigate={openProject}
+          />
+        ) : (
+          <>
+            <Hero />
+            <OrbitSection />
+            <Work onOpenProject={openProject} />
+            <About />
+            <Contact />
+          </>
+        )}
       </main>
     </div>
   );

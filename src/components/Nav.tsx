@@ -3,7 +3,7 @@ import { profile } from "../data";
 
 const links = [
   { id: "home", label: "Home" },
-  { id: "work", label: "Work" },
+  { id: "work", label: "Projects" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];

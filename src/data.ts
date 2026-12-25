@@ -7,6 +7,21 @@ import {
   siPostgresql,
   siSupabase,
   siRust,
+  siTailwindcss,
+  siGooglegemini,
+  siVercel,
+  siVite,
+  siLeaflet,
+  siDocker,
+  siRender,
+  siReactquery,
+  siFramer,
+  siJavascript,
+  siChromewebstore,
+  siZod,
+  siVitest,
+  siGooglechrome,
+  siTanstack,
   siGithub,
   siTelegram,
   siX,
@@ -22,16 +37,17 @@ const LINKEDIN_ICON_PATH =
 export const profile = {
   name: "Mickeyas Andualem",
   monogram: "MA",
-  email: "hello@mickeyasandualem.dev",
+  email: "mickeyandualem@gmail.com",
   location: "Addis Ababa, Ethiopia",
   coords: "9.03°N  38.74°E",
   timeZone: "Africa/Addis_Ababa",
   year: new Date().getFullYear(),
   socials: [
-    { label: "GitHub", sub: "Code & repos", href: "https://github.com", path: siGithub.path },
-    { label: "LinkedIn", sub: "Profile", href: "https://linkedin.com", path: LINKEDIN_ICON_PATH },
-    { label: "Telegram", sub: "Channel", href: "https://t.me", path: siTelegram.path },
-    { label: "X.com", sub: "Updates", href: "https://x.com", path: siX.path },
+    { label: "GitHub", sub: "Code & repos", href: "https://github.com/Mickeyui", path: siGithub.path },
+    { label: "LinkedIn", sub: "Profile", href: "https://www.linkedin.com/in/mickeyas-andualem-4000b5285", path: LINKEDIN_ICON_PATH },
+    { label: "Telegram", sub: "Personal", href: "https://t.me/mickeyas_a", path: siTelegram.path },
+    { label: "OraCoder", sub: "Telegram channel", href: "https://t.me/oracoder", path: siTelegram.path },
+    { label: "X.com", sub: "Updates", href: "https://x.com/Manjro_Sanoo", path: siX.path },
   ],
 };
 
@@ -60,73 +76,203 @@ export const tech: Tech[] = [
   { name: "Rust", kind: "Systems", path: siRust.path },
 ];
 
-export type ProjectKind = "docs" | "sensor" | "api" | "ocr" | "solar";
+export type ProjectTechnology = Pick<Tech, "name" | "path">;
+
+const genericTechnologyPath = "M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm0 2.2a8.3 8.3 0 1 1 0 16.6 8.3 8.3 0 0 1 0-16.6Zm-3.7 4.1h7.4v2.1H8.3V7.8Zm0 4.1h7.4V14H8.3v-2.1Zm0 4.1h4.8v2.1H8.3V16Z";
+const technologyPaths: Record<string, string> = {
+  "Next.js": siNextdotjs.path,
+  React: siReact.path,
+  TypeScript: siTypescript.path,
+  "Tailwind CSS": siTailwindcss.path,
+  Supabase: siSupabase.path,
+  Python: siPython.path,
+  FastAPI: siFastapi.path,
+  "Google Gemini": siGooglegemini.path,
+  Vercel: siVercel.path,
+  Vite: siVite.path,
+  Leaflet: siLeaflet.path,
+  PostgreSQL: siPostgresql.path,
+  Docker: siDocker.path,
+  Render: siRender.path,
+  "TanStack Query": siReactquery.path,
+  "Framer Motion": siFramer.path,
+  JavaScript: siJavascript.path,
+  "Chrome Extensions (MV3)": siChromewebstore.path,
+  Zod: siZod.path,
+  Vitest: siVitest.path,
+  "Google Chrome": siGooglechrome.path,
+  TanStack: siTanstack.path,
+};
+
+const projectTechnologies = (...names: string[]): ProjectTechnology[] =>
+  names.map((name) => ({ name, path: technologyPaths[name] || genericTechnologyPath }));
+
 export type Project = {
-  index: string;
-  title: string;
-  kind: ProjectKind;
-  category: string;
-  year: string;
-  blurb: string;
-  stack: string[];
-  href: string;
+  id: string;
+  name: string;
+  image?: string;
+  gallery?: string[];
+  icon?: string;
+  description: string;
+  problem: string;
+  technologies: ProjectTechnology[];
+  role: string;
+  contributions: string[];
+  keyFeatures: string[];
+  challenges: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  year?: string;
+  category?: string;
 };
 
 export const projects: Project[] = [
   {
-    index: "01",
-    title: "Meridian",
-    kind: "docs",
-    category: "AI · Web platform",
-    year: "2025",
-    blurb:
-      "Document intelligence for legal and finance teams: retrieval-augmented search over thousands of PDFs, with cited answers and an audit trail.",
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "pgvector"],
-    href: "#",
+    id: "unigress",
+    name: "Unigress",
+    image: "/project-preview/unigress-preview.png",
+    icon: "/project-icons/unigress-icon.jpeg",
+    description: "An AI-powered university and scholarship discovery platform that pairs a Next.js discovery web app with a Python/FastAPI web-research agent to surface structured admissions, deadline, and funding data with inline source citations.",
+    problem: "Information about studying abroad—admissions requirements, tuition, testing policies, and application deadlines—is fragmented across hundreds of university sites and scholarship portals. Unigress centralizes and verifies that data in one searchable, filterable interface.",
+    technologies: projectTechnologies("Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Python", "FastAPI", "Playwright", "OpenAI", "Groq", "Google Gemini", "Vercel"),
+    role: "Full-Stack & AI Engineer — Solo / Lead",
+    contributions: [
+      "Built the Next.js App Router frontend, including discovery pages, filter bars, search autocomplete, university/scholarship cards, dashboard, AI assistant view, and an admin ingestion console.",
+      "Wired Supabase authentication, including Google sign-in, and database tables for universities and deadlines.",
+      "Integrated Next.js API routes with the Python/FastAPI research backend, including health checks, cancellation, and result ingestion endpoints.",
+      "Implemented inline citation rendering and a fallback view for freshly researched entries.",
+    ],
+    keyFeatures: [
+      "Searchable and filterable catalog of universities and scholarships with autocomplete.",
+      "Automated AI web-research pipeline using Playwright/Browserbase and LLMs to crawl admissions portals.",
+      "Admin verification workflow bridging raw crawler JSON into structured Supabase records.",
+      "Inline source citations linking displayed facts back to original pages.",
+      "Auth-gated user dashboard and AI assistant experience.",
+    ],
+    challenges: [
+      "Conflating universities and scholarships in the data model: refactored toward a clear university-centric type system with mappers and backward-compatible API aliasing.",
+      "Unreliable backend API responses during long-running research jobs: added dedicated health, results, and cancel endpoints plus graceful UI fallbacks.",
+    ],
+    liveUrl: "https://unigress.ethiodeploy.com",
+    githubUrl: "https://github.com/mickeyui/unigress",
   },
   {
-    index: "02",
-    title: "Sensorium",
-    kind: "sensor",
-    category: "Hardware · Embedded",
-    year: "2025",
-    blurb:
-      "A low-power environmental sensor mesh with custom Rust firmware, LoRa uplinks and a live dashboard for agricultural monitoring.",
-    stack: ["Rust", "ESP32", "LoRa", "Supabase"],
-    href: "#",
+    id: "saferoute",
+    name: "SafeRoute",
+    image: "/project-preview/saferoute-preview.png",
+    icon: "/project-icons/saferoute-icon.png",
+    description: "A safety-aware navigation web application that compares candidate routes by both travel time and perceived safety, powered by community incident reports, verified safe locations, and nearby SOS alerts.",
+    problem: "Standard map apps optimize almost exclusively for speed or distance, ignoring street-level safety context. SafeRoute lets commuters factor in real-time community reports and verified safe spaces before choosing a route.",
+    technologies: projectTechnologies("React", "TypeScript", "Vite", "Leaflet", "Python", "FastAPI", "PostgreSQL", "PostGIS", "SQLAlchemy", "Alembic", "Docker", "Render"),
+    role: "Cofounder, Full-Stack Developer",
+    contributions: [
+      "Replaced mock frontend views with a live React + TypeScript + Leaflet interface connected to a FastAPI backend.",
+      "Built geospatial persistence and migrations using PostgreSQL, PostGIS, GeoAlchemy2, Shapely, and Alembic.",
+      "Implemented JWT/bcrypt authentication, community incident reporting, and nearby SOS broadcast endpoints.",
+      "Redesigned the mobile map UI layout and configured backend deployment on Render.",
+    ],
+    keyFeatures: [
+      "Side-by-side route comparison balancing travel time against safety scores.",
+      "Interactive Leaflet map with incident overlays, safe-location markers, and route polylines.",
+      "Community incident reporting backed by PostGIS spatial queries.",
+      "Nearby SOS alert broadcasting and discovery for users in proximity.",
+      "Responsive, mobile-first layout with quick-access controls.",
+    ],
+    challenges: [
+      "Map overlay and route line alignment issues: fixed coordinate, projection, and overlay rendering mismatches between backend geometry and Leaflet layers.",
+      "Map styling API key and environment configuration: isolated configuration via pydantic-settings and .env.example placeholders for clean local and Render deployments.",
+      "Keeping frontend and backend API contracts in sync: documented API contracts and ADRs and clearly called out older deployments without SOS endpoints.",
+    ],
+    liveUrl: "https://frontend-flame-one-52.vercel.app/",
+    githubUrl: "https://github.com/mickeyUI/SafeRoute",
   },
   {
-    index: "03",
-    title: "Halcyon",
-    kind: "api",
-    category: "Backend · Infrastructure",
-    year: "2024",
-    blurb:
-      "A realtime scheduling API that handles conflict resolution and fan-out to thousands of connected clients at sub-50ms latency.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Redis"],
-    href: "#",
+    id: "lore",
+    name: "Lore",
+    image: "/project-preview/lore-preview.png",
+    icon: "/project-icons/lore-icon.png",
+    description: "An AI-powered, offline-first personal knowledge and link manager that lets users capture notes, links, voice memos, and images, then automatically organizes them into semantic clusters using vector embeddings.",
+    problem: "Saved links, quick thoughts, and media quickly pile up in unorganized feeds and browser tabs. Lore reduces manual sorting by pairing structured folder/link separation with automatic semantic grouping.",
+    technologies: projectTechnologies("React", "Vite", "Tailwind CSS", "TanStack Query", "Framer Motion", "Supabase", "Python", "FastAPI", "PostgreSQL", "pgvector", "SQLAlchemy", "Alembic", "Groq", "Google Gemini", "Docker"),
+    role: "Full-Stack & AI Engineer",
+    contributions: [
+      "Built the React 19 + Vite frontend using TanStack Query, Framer Motion, shadcn/ui, and Markdown rendering.",
+      "Architected the FastAPI backend with SQLAlchemy, Alembic migrations, pgvector embeddings, and HDBSCAN clustering for automated note grouping.",
+      "Integrated Groq and Google Gemini APIs, BeautifulSoup link-preview extraction, rate limiting, and caching.",
+      "Added offline-capable authentication flows and offline voice/image preview handling.",
+    ],
+    keyFeatures: [
+      "Unified capture feed for notes, web links, voice notes, and images.",
+      "Automatic AI-assisted note grouping using embeddings and HDBSCAN clustering.",
+      "Rich link preview extraction scraped server-side with BeautifulSoup.",
+      "Dedicated database separation between links and notes for cleaner querying and organization.",
+      "Persistent offline authentication plus offline voice and image previews.",
+      "Rate-limited, containerized FastAPI backend with automated pytest coverage.",
+    ],
+    challenges: [
+      "Preventing auto-grouping from shuffling already-organized notes: adjusted backend grouping logic to respect existing user folder assignments.",
+      "Offline reliability and media previews: designed persistent offline auth state and local preview handling for voice memos and images.",
+      "Dependency compatibility in Docker: pinned FastAPI to avoid telemetry/OpenTelemetry incompatibilities inside container builds.",
+    ],
+    liveUrl: "https://note-ki-ai.vercel.app/",
+    githubUrl: "https://github.com/mickeyUI/NoteKI-AI",
   },
   {
-    index: "04",
-    title: "Fidel",
-    kind: "ocr",
-    category: "AI · Language",
-    year: "2024",
-    blurb:
-      "Open-source OCR and text tooling for Ge'ez script, trained on a hand-curated corpus of Amharic and Tigrinya documents.",
-    stack: ["Python", "PyTorch", "TypeScript", "React"],
-    href: "#",
+    id: "fillom",
+    name: "Fillom",
+    image: "/project-preview/fillom-preview.png",
+    icon: "/project-icons/fillom-icon.png",
+    description: "A local-first, AI-powered Chrome Manifest V3 autofill agent that parses your resume, inspects web forms, matches fields against your saved profile, and fills approved inputs without auto-submitting or ticking consent boxes.",
+    problem: "Applying to jobs, scholarships, and grants requires repeatedly re-typing the same personal, education, and work history into inconsistent forms. Fillom automates repetitive matching and drafting while keeping the user in control.",
+    technologies: projectTechnologies("TypeScript", "React", "Vite", "Tailwind CSS", "Chrome Extensions (MV3)", "Dexie.js", "PDF.js", "Mammoth.js", "Zod", "Groq", "Vitest"),
+    role: "Creator & Engineer",
+    contributions: [
+      "Built the Chrome MV3 extension architecture, popup UI, background service worker, and content-script autofill engine.",
+      "Implemented local-first IndexedDB storage with separate blob storage for resumes, transcripts, certificates, and profile images.",
+      "Engineered local PDF/DOCX text extraction and structured LLM parsing with duplicate detection and Zod schema validation.",
+      "Wrote automated test coverage with Vitest, Testing Library, jsdom, and fake-indexeddb.",
+    ],
+    keyFeatures: [
+      "Local-first profile management for personal info, education, skills, work experience, projects, and certifications.",
+      "CV import for PDF and DOCX with AI-assisted structured extraction and side-by-side review.",
+      "Built-in Document Library with blob previews, renaming, and categorization.",
+      "Read-only DOM inspection, including open Shadow DOM, with deterministic matching and optional AI field classification.",
+      "Safe review-before-fill flow supporting complex controls, file uploads, and AI-drafted answers.",
+      "Privacy-first guardrails: explicit AI consent toggle, never auto-checks legal boxes, never auto-submits forms.",
+    ],
+    challenges: [
+      "Complex modern web forms: built dedicated Shadow DOM, custom select, tag input, and DataTransfer-based file upload handlers with manual fallbacks.",
+      "Recovering multi-step workflows in MV3 service workers: persisted workflow state in chrome.storage.local so restarts do not drop progress.",
+      "Separating content-script bundling from the popup app: used a dual Vite build to satisfy Chrome MV3 constraints.",
+    ],
+    githubUrl: "https://github.com/mickeyUI/fillom",
   },
   {
-    index: "05",
-    title: "Lumen",
-    kind: "solar",
-    category: "Hardware · Control",
-    year: "2023",
-    blurb:
-      "A closed-loop solar tracker controller: custom PCB, sun-position firmware and a companion app for off-grid installs.",
-    stack: ["Rust", "KiCad", "React", "TypeScript"],
-    href: "#",
+    id: "blocksave",
+    name: "BlockSave",
+    image: "/project-preview/blocksave-preview.png.png",
+    icon: "/project-icons/blocksave-icon.png",
+    description: "A minimalist Chrome Manifest V3 side-panel extension for organizing links and notes into color-coded folders, complete with instant omnibox search and background website title/favicon fetching.",
+    problem: "Browser bookmarks are cluttered and slow to search, while heavy note apps take you out of your browsing flow. BlockSave lives in Chrome's side panel for fast, distraction-free capture and retrieval.",
+    technologies: projectTechnologies("React", "JavaScript", "Vite", "Tailwind CSS", "Chrome Extensions (MV3)", "Oxlint"),
+    role: "Creator & Frontend Developer",
+    contributions: [
+      "Designed and built the minimalist monochrome side-panel UI with an 8-color folder picker.",
+      "Implemented Chrome MV3 Side Panel, Tabs, Storage, and Omnibox integration via the background service worker.",
+      "Built modular React components for folders, link cards, note cards, modals, color selection, and favicon badges.",
+    ],
+    keyFeatures: [
+      "Folder-first organization with customizable 8-color tags.",
+      "Chrome Side Panel UI that stays accessible alongside any tab.",
+      "Omnibox quick-search powered by the bs keyword.",
+      "Instant, non-blocking link saving with background metadata fetching.",
+      "Automatic website logo/favicon badges with graceful icon fallback.",
+    ],
+    challenges: [
+      "Slow or blocking saves: implemented optimistic saves using the hostname as a temporary title, updating once background metadata resolves.",
+      "Missing or broken favicons: paired domain favicon lookup with a clean LinkIcon fallback on image load errors.",
+    ],
+    githubUrl: "https://github.com/mickeyUI/BlockSave",
   },
 ];
 
