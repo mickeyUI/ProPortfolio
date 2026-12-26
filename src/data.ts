@@ -829,6 +829,10 @@ export const projects: Project[] = [
     category: "Web Apps",
     startedAt: "Sep 13, 2026",
     image: "/project-preview/luckysticker.png",
+    gallery: [
+      "/project-preview/luckysticker.png",
+      "/project-preview/luckysticker2.png",
+    ],
     description:
       "A modern poster and sticker e-commerce storefront featuring smooth scrolling, category browsing, search, variant selection, slide-over cart & checkout, and an admin order analytics dashboard.",
     problem:
@@ -923,6 +927,82 @@ export const projects: Project[] = [
       "Multi-service orchestration: packaged the API, gateway, and Streamlit dashboard into a reproducible Docker Compose stack with Render Blueprint deployment support.",
     ],
     githubUrl: "https://github.com/nathan837/VAULTIX",
+  },
+  {
+    id: "mattconstruction",
+    name: "MATT Construction",
+    category: "Web Apps",
+    startedAt: "Dec 7, 2026",
+    image: "/project-preview/mattconst.png",
+    gallery: [
+      "/project-preview/mattconst.png",
+      "/project-preview/mattconst2.png",
+      "/project-preview/mattconst3.png",
+      "/project-preview/mattconst5.png",
+    ],
+    description:
+      "An architectural construction company website built around editorial typography, smooth scroll choreography, and full-bleed project photography.",
+    problem:
+      "Showcasing building craftsmanship online demands calm, high-contrast presentation that lets photography and spatial rhythm carry the brand.",
+    technologies: projectTechnologies(
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Vercel",
+    ),
+    role: "Design & Frontend Developer",
+    contributions: [
+      "Designed and built the responsive Next.js 16 showcase with Lenis smooth scrolling and motion transitions.",
+      "Structured full-bleed visual galleries backed by Vercel Blob asset storage.",
+    ],
+    keyFeatures: [
+      "Editorial layout with smooth scroll choreography and motion reveals.",
+      "Full-bleed responsive project imagery and modern typography.",
+    ],
+    challenges: [
+      "Balancing high-resolution architectural imagery with fast page loads and smooth motion.",
+    ],
+    liveUrl: "https://mattconstruction.vercel.app/",
+    githubUrl: "https://github.com/mickeyUI/mattconstruction",
+  },
+  {
+    id: "superjuice",
+    name: "SuperJuice",
+    category: "Web Apps",
+    startedAt: "Jul 9, 2026",
+    image: "/project-preview/superjuice.png",
+    gallery: [
+      "/project-preview/superjuice.png",
+      "/project-preview/superjuice2.png",
+      "/project-preview/superjuice3.png",
+      "/project-preview/superjuice4.png",
+    ],
+    description:
+      "A luxury juice bar landing page focused on vibrant visual storytelling, tactile scroll animations, and clean product presentation.",
+    problem:
+      "Craft beverage brands rely on visual appetite and atmosphere — the site focuses on motion, composition, and pacing over dense copy.",
+    technologies: projectTechnologies(
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Vercel",
+    ),
+    role: "Design & Frontend Developer",
+    contributions: [
+      "Built the React + Vite landing experience with Framer Motion animations and Lenis smooth scrolling.",
+      "Crafted responsive sections highlighting drinks, brand identity, and visual rhythm.",
+    ],
+    keyFeatures: [
+      "Smooth Lenis scrolling paired with animated section transitions.",
+      "Bold product imagery designed for desktop and mobile viewing.",
+    ],
+    challenges: [
+      "Keeping scroll-linked animations fluid across different viewport sizes.",
+    ],
+    liveUrl: "https://super-juice-wx1q.vercel.app/",
+    githubUrl: "https://github.com/mickeyUI/SuperJuice",
   },
 ];
 
