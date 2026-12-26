@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import portrait from "../assets/portrait.jpg";
+import portrait from "../assets/portrait.jpeg";
 import { profile } from "../data";
 import { Fade, SplitReveal } from "./Reveal";
 import Quotes from "./Quotes";
@@ -84,7 +84,7 @@ export default function Hero() {
         <div ref={textCol} className="will-change-transform lg:col-span-5">
           <Fade
             delay={100}
-            className="mb-5 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400"
+            className="mb-5 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-white/80"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
@@ -103,16 +103,16 @@ export default function Hero() {
             <p className="text-[1.1rem] font-light tracking-[-0.01em] text-neutral-200 sm:text-[1.25rem]">
               Full-Stack Developer
             </p>
-            <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-neutral-400">
+            <p className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-white/80">
               3rd Year Software Engineering Student at WKU
             </p>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-neutral-500">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/80">
               Based in {profile.location}
             </p>
           </Fade>
           <Fade delay={780} className="mt-12 flex flex-wrap items-center gap-3">
             <a
-              href="#work"
+              href="#selected-projects"
               className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-medium text-black transition-colors duration-300 hover:bg-neutral-300"
             >
               Selected work
@@ -162,11 +162,11 @@ export default function Hero() {
       {/* ── Metadata strip ── */}
       <div
         ref={meta}
-        className="mx-auto mt-12 flex w-full max-w-[1500px] items-end justify-end font-mono text-[10.5px] uppercase tracking-[0.18em] text-neutral-500"
+        className="mx-auto mt-12 flex w-full max-w-[1500px] items-end justify-end font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/80"
       >
         <div className="text-right">
-          <div className="mb-1.5 text-neutral-600">Local time</div>
-          <LocalTime className="text-neutral-300" />
+          <div className="mb-1.5 text-white/80">Local time</div>
+          <LocalTime className="text-white/80" />
         </div>
         <div className="ml-8 flex items-end gap-4">
           <span>Scroll</span>

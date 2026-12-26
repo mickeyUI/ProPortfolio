@@ -16,7 +16,7 @@ export default function LocalTime({ className = "" }: { className?: string }) {
   }).format(now);
   return (
     <span className={`font-mono tabular-nums ${className}`}>
-      {fmt} <span className="text-neutral-500">EAT</span>
+      {fmt} <span className="text-white/80">EAT</span>
     </span>
   );
 }

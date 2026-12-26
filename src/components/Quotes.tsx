@@ -37,12 +37,12 @@ export default function Quotes() {
     <figure className="relative">
       <div className="min-h-[190px] sm:min-h-[170px] lg:min-h-[260px]">
         <div className={`quote-swap ${phase}`}>
-          <blockquote className="font-serif text-[1.2rem] leading-[1.3] text-neutral-100 sm:text-[1.1rem] lg:text-[1.10rem] xl:text-[1.65rem]">
-            <span className="mr-1 text-neutral-500">“</span>
+          <blockquote className="font-serif text-[1.2rem] leading-[1.3] text-neutral-100 sm:text-[1.1rem] lg:text-[1.10rem] xl:text-[1.25rem]">
+            <span className="mr-1 text-white/80">“</span>
             {q.text}
-            <span className="ml-0.5 text-neutral-500">”</span>
+            <span className="ml-0.5 text-white/80">”</span>
           </blockquote>
-          <figcaption className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+          <figcaption className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80">
             — {q.author}
           </figcaption>
         </div>

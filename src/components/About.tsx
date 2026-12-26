@@ -6,7 +6,7 @@ export default function About() {
     <section
       id="about"
       data-tone="#0e0e10"
-      className="about-section relative z-10 overflow-hidden px-5 py-28 sm:px-8 md:py-40 lg:px-12"
+      className="about-section relative z-10 overflow-hidden px-5 py-14 sm:px-8 md:py-20 lg:px-12"
     >
       <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:72px_72px]" />
 
@@ -16,7 +16,7 @@ export default function About() {
         </Fade>
 
         <div className="lg:col-span-7 lg:pt-1">
-          <Fade className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+          <Fade className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80">
             <span className="h-px w-8 bg-emerald-300/70" />
             About me
           </Fade>
@@ -41,7 +41,7 @@ export default function About() {
             </Fade>
 
             <Fade delay={260}>
-              <h3 className="max-w-4xl text-[clamp(0.9rem,1.3vw,1.1rem)] font-light leading-[1.5] tracking-normal text-neutral-300">
+              <h3 className="max-w-4xl text-[clamp(0.9rem,1.3vw,1.1rem)] font-light leading-[1.5] tracking-normal text-white/80">
                 Since my junior year, I’ve taken part in regional programming
                 competitions and joined INSA’s Summer Camp, where I explored
                 cybersecurity, protocols, and the systems that make networks
@@ -51,6 +51,7 @@ export default function About() {
             </Fade>
           </div>
 
+          {/* Temporarily hidden More button
           <Fade delay={320} className="mt-8">
             <button
               type="button"
@@ -60,6 +61,7 @@ export default function About() {
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </button>
           </Fade>
+          */}
 
           <Fade
             delay={360}

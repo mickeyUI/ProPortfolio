@@ -57,7 +57,7 @@ export default function ProjectCarousel({ project }: { project: Project }) {
         <div className="rounded-full bg-neutral-950/80 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-200 backdrop-blur-md">
           {project.name} — 01
         </div>
-        <div className="rounded-full bg-neutral-950/75 px-3 py-1.5 font-mono text-[10px] tabular-nums tracking-[0.16em] text-neutral-300 backdrop-blur-md">
+        <div className="rounded-full bg-neutral-950/75 px-3 py-1.5 font-mono text-[10px] tabular-nums tracking-[0.16em] text-white/80 backdrop-blur-md">
           {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
         </div>
       </div>

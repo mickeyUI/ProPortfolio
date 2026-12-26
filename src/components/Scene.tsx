@@ -5,7 +5,20 @@ import { tech } from "../data";
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function makeLogoTexture(path: string) {
+/** Softens a hex brand color toward neutral light gray so orbit icons stay understated. */
+function muteColor(hex: string, amount = 0.48) {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 6) return hex;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const base = 224;
+  const mix = (c: number) => Math.round(c + (base - c) * amount);
+  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+}
+
+/** Renders a circular logo badge texture tinted with a muted version of the brand color. */
+function makeLogoTexture(path: string, color = "#e8e8ea") {
   const size = 256;
   const c = document.createElement("canvas");
   c.width = c.height = size;
@@ -13,6 +26,7 @@ function makeLogoTexture(path: string) {
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  const softColor = muteColor(color, 0.48);
   const draw = (img?: HTMLImageElement) => {
     ctx.clearRect(0, 0, size, size);
     ctx.beginPath();
@@ -20,8 +34,10 @@ function makeLogoTexture(path: string) {
     ctx.fillStyle = "rgba(16,16,18,0.94)";
     ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "rgba(255,255,255,0.3)";
+    ctx.strokeStyle = softColor;
+    ctx.globalAlpha = 0.28;
     ctx.stroke();
+    ctx.globalAlpha = 1;
     if (img) ctx.drawImage(img, 70, 70, 116, 116);
     tex.needsUpdate = true;
   };
@@ -31,7 +47,7 @@ function makeLogoTexture(path: string) {
   img.src =
     "data:image/svg+xml;utf8," +
     encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="240" height="240"><path fill="#e8e8ea" d="${path}"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="240" height="240"><path fill="${softColor}" d="${path}"/></svg>`
     );
   return tex;
 }
@@ -39,7 +55,7 @@ function makeLogoTexture(path: string) {
 /**
  * One fixed WebGL canvas behind the whole page:
  *  - a drifting monochrome particle field
- *  - the circular technology orbit that scales/fades in with scroll
+ *  - a tilted planetary technology orbit with sub-orbiting moon satellites
  */
 export default function Scene() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -105,8 +121,9 @@ export default function Scene() {
       const a = (i / 160) * Math.PI * 2;
       ringPts.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)));
     }
+    const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
     const ringMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
-    const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPts), ringMat);
+    const ring = new THREE.LineLoop(ringGeo, ringMat);
     tilt.add(ring);
 
     // inner wireframe core
@@ -115,19 +132,79 @@ export default function Scene() {
     const core = new THREE.LineSegments(coreGeo, coreMat);
     orbitRoot.add(core);
 
-    const sprites = tech.map((t) => {
-      const mat = new THREE.SpriteMaterial({ map: makeLogoTexture(t.path), transparent: true, opacity: 0, depthWrite: false });
-      const s = new THREE.Sprite(mat);
-      spinner.add(s);
-      return { sprite: s, mat, hover: 0 };
+    // shared moon ring unit geometry
+    const moonRingPts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      moonRingPts.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)));
+    }
+    const moonRingGeo = new THREE.BufferGeometry().setFromPoints(moonRingPts);
+
+    // Distinct axial tilts for each planet's moon ring so they read like tilted planetary orbits
+    const moonTilts: [number, number][] = [
+      [0.42, 0.35],
+      [-0.48, 0.28],
+      [0.36, -0.52],
+      [-0.38, -0.4],
+      [0.55, 0.18],
+      [-0.42, 0.48],
+      [0.32, -0.34],
+    ];
+
+    type HoverTarget = { sprite: THREE.Sprite; name: string; kind: string; planetIndex: number; moonIndex: number };
+    const hoverTargets: HoverTarget[] = [];
+
+    const planets = tech.map((t, planetIndex) => {
+      const group = new THREE.Group();
+      spinner.add(group);
+
+      const mat = new THREE.SpriteMaterial({ map: makeLogoTexture(t.path, t.color), transparent: true, opacity: 0, depthWrite: false });
+      const sprite = new THREE.Sprite(mat);
+      group.add(sprite);
+      hoverTargets.push({ sprite, name: t.name, kind: t.kind, planetIndex, moonIndex: -1 });
+
+      const moonTilt = new THREE.Group();
+      const [rx, rz] = moonTilts[planetIndex % moonTilts.length];
+      moonTilt.rotation.set(rx, 0, rz);
+      group.add(moonTilt);
+
+      const moonSpinner = new THREE.Group();
+      moonTilt.add(moonSpinner);
+
+      const moonRingMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+      const moonRing = new THREE.LineLoop(moonRingGeo, moonRingMat);
+      const hasMoons = Boolean(t.moons?.length);
+      if (hasMoons) moonTilt.add(moonRing);
+
+      const moons = (t.moons ?? []).map((m, moonIndex) => {
+        const mMat = new THREE.SpriteMaterial({ map: makeLogoTexture(m.path, m.color), transparent: true, opacity: 0, depthWrite: false });
+        const mSprite = new THREE.Sprite(mMat);
+        moonSpinner.add(mSprite);
+        hoverTargets.push({ sprite: mSprite, name: m.name, kind: m.kind, planetIndex, moonIndex });
+        return { sprite: mSprite, mat: mMat, hover: 0 };
+      });
+
+      return {
+        group,
+        sprite,
+        mat,
+        hover: 0,
+        focus: 0,
+        moonRing,
+        moonRingMat,
+        moonSpinner,
+        moons,
+        moonSpin: planetIndex * 0.9,
+        moonSpeed: (planetIndex % 2 === 0 ? 1 : -1) * (0.48 + (planetIndex % 3) * 0.1),
+      };
     });
 
     // ── state ──
-    let w = 1, h = 1, R = 4, logoSize = 1.2;
+    let w = 1, h = 1, R = 4.6, logoSize = 1.25, moonRadius = 1.25, moonSize = 0.5;
     const mouse = new THREE.Vector2(9, 9);
     const mouseSm = new THREE.Vector2(0, 0);
     const ray = new THREE.Raycaster();
-    let hovered = -1;
+    let hoveredTarget: HoverTarget | null = null;
     let spin = 0;
     let speed = 0.36;
     const tmp = new THREE.Vector3();
@@ -140,8 +217,10 @@ export default function Scene() {
       camera.updateProjectionMatrix();
       const visH = 2 * CAM_Z * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
       const visW = visH * camera.aspect;
-      R = Math.min(visW * 0.4, visH * 0.42);
-      logoSize = w < 640 ? Math.max(R * 0.4, 0.8) : R * 0.3;
+      R = Math.min(visW * 0.43, visH * 0.45);
+      logoSize = w < 640 ? Math.max(R * 0.36, 0.72) : R * 0.27;
+      moonRadius = w < 640 ? Math.max(R * 0.34, 0.68) : Math.max(R * 0.29, 0.95);
+      moonSize = logoSize * 0.46;
     };
     resize();
     window.addEventListener("resize", resize);
@@ -186,54 +265,90 @@ export default function Scene() {
       // orbit
       const scale = 0.72 + 0.28 * v;
       const Rc = R * scale;
-      speed += ((hovered >= 0 ? 0.06 : 0.32) - speed) * 0.06;
+      speed += ((hoveredTarget ? 0.06 : 0.32) - speed) * 0.06;
       if (!reduced) spin += dt * speed;
       spinner.rotation.y = spin + t * Math.PI * 1.2;
       ringMat.opacity = Math.max(faint * 1.3, v * 0.22);
       ring.scale.setScalar(Rc);
 
-      core.scale.setScalar(R * 0.2 * (0.6 + 0.4 * v));
+      core.scale.setScalar(R * 0.18 * (0.6 + 0.4 * v));
       core.rotation.y = time * 0.3;
       core.rotation.x = time * 0.18;
       coreMat.opacity = Math.max(faint * 0.8, v * 0.28);
 
       // hover detection (only when the orbit is actually showing)
-      let hit = -1;
+      let hitTarget: HoverTarget | null = null;
       if (v > 0.7 && mouse.x < 5) {
         ray.setFromCamera(mouse, camera);
-        const hits = ray.intersectObjects(sprites.map((s) => s.sprite), false);
-        if (hits.length) hit = sprites.findIndex((s) => s.sprite === hits[0].object);
+        const hits = ray.intersectObjects(hoverTargets.map((ht) => ht.sprite), false);
+        if (hits.length) {
+          hitTarget = hoverTargets.find((ht) => ht.sprite === hits[0].object) ?? null;
+        }
       }
-      if (hit !== hovered) {
-        hovered = hit;
-        setHint(hit >= 0 ? tech[hit].name : null);
+      if (hitTarget !== hoveredTarget) {
+        hoveredTarget = hitTarget;
+        setHint(hitTarget ? hitTarget.name : null);
       }
 
-      sprites.forEach((s, i) => {
-        const a = (i / sprites.length) * Math.PI * 2;
-        s.sprite.position.set(Math.cos(a) * Rc, 0, Math.sin(a) * Rc);
-        const u = smooth(clamp((v - i * 0.05) / 0.6));
-        s.hover += ((i === hovered ? 1 : 0) - s.hover) * 0.15;
-        s.sprite.getWorldPosition(tmp);
+      const activePlanet = hoveredTarget?.planetIndex ?? -1;
+
+      planets.forEach((p, i) => {
+        const a = (i / planets.length) * Math.PI * 2;
+        p.group.position.set(Math.cos(a) * Rc, 0, Math.sin(a) * Rc);
+
+        const isPlanetHovered = hoveredTarget?.planetIndex === i && hoveredTarget.moonIndex === -1;
+        const isPlanetFocused = activePlanet === i;
+        const dimOthers = activePlanet >= 0 && !isPlanetFocused ? 0.42 : 1;
+
+        p.hover += ((isPlanetHovered ? 1 : 0) - p.hover) * 0.15;
+        p.focus += ((isPlanetFocused ? 1 : 0) - p.focus) * 0.12;
+
+        const u = smooth(clamp((v - i * 0.06) / 0.6));
+        p.sprite.getWorldPosition(tmp);
         const depth = clamp((tmp.z / Rc + 1) / 2); // 0 back … 1 front
         const base = 0.4 + 0.6 * depth;
-        s.mat.opacity = Math.max(faint, u * (0.42 + 0.58 * depth)) * (1 + s.hover * 0.2);
-        const sc = logoSize * (0.35 + 0.65 * u) * (0.8 + 0.2 * base) * (1 + s.hover * 0.28);
-        s.sprite.scale.set(sc, sc, 1);
+        p.mat.opacity = Math.max(faint, u * (0.46 + 0.54 * depth)) * (1 + p.hover * 0.18) * dimOthers;
+        const sc = logoSize * (0.35 + 0.65 * u) * (0.82 + 0.18 * base) * (1 + p.hover * 0.22 + p.focus * 0.06);
+        p.sprite.scale.set(sc, sc, 1);
+
+        // tilted planetary moon orbit
+        if (p.moons.length) {
+          const mr = moonRadius * (0.72 + 0.28 * v) * (1 + p.focus * 0.22);
+          p.moonRing.scale.setScalar(mr);
+          p.moonRingMat.opacity = Math.max(faint * 0.9, u * (0.14 + p.focus * 0.28)) * dimOthers;
+
+          const slowFactor = isPlanetFocused ? 0.32 : 1;
+          if (!reduced) p.moonSpin += dt * p.moonSpeed * slowFactor;
+          p.moonSpinner.rotation.y = p.moonSpin;
+
+          p.moons.forEach((m, mi) => {
+            const ma = (mi / p.moons.length) * Math.PI * 2;
+            m.sprite.position.set(Math.cos(ma) * mr, 0, Math.sin(ma) * mr);
+
+            const isMoonHovered = hoveredTarget?.planetIndex === i && hoveredTarget.moonIndex === mi;
+            m.hover += ((isMoonHovered ? 1 : 0) - m.hover) * 0.18;
+
+            m.sprite.getWorldPosition(tmp);
+            const mDepth = clamp((tmp.z / Rc + 1) / 2);
+            const mBase = 0.45 + 0.55 * mDepth;
+            m.mat.opacity = Math.max(faint * 0.85, u * (0.42 + 0.52 * mDepth)) * (1 + p.focus * 0.2 + m.hover * 0.25) * dimOthers;
+            const mSc = moonSize * (0.35 + 0.65 * u) * (0.84 + 0.16 * mBase) * (1 + p.focus * 0.16 + m.hover * 0.35);
+            m.sprite.scale.set(mSc, mSc, 1);
+          });
+        }
       });
 
       // tooltip
       const tip = tipRef.current;
       if (tip) {
-        if (hovered >= 0 && tipName.current && tipKind.current) {
-          const s = sprites[hovered].sprite;
-          s.getWorldPosition(tmp);
-          tmp.y -= s.scale.y * 0.72;
+        if (hoveredTarget && tipName.current && tipKind.current) {
+          hoveredTarget.sprite.getWorldPosition(tmp);
+          tmp.y -= hoveredTarget.sprite.scale.y * 0.78;
           tmp.project(camera);
           const x = (tmp.x * 0.5 + 0.5) * w;
           const y = (-tmp.y * 0.5 + 0.5) * h;
-          tipName.current.textContent = tech[hovered].name;
-          tipKind.current.textContent = tech[hovered].kind;
+          tipName.current.textContent = hoveredTarget.name;
+          tipKind.current.textContent = hoveredTarget.kind;
           tip.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,0)`;
           tip.style.opacity = "1";
         } else {
@@ -250,8 +365,16 @@ export default function Scene() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
       setHint(null);
-      sprites.forEach((s) => { s.mat.map?.dispose(); s.mat.dispose(); });
-      pGeo.dispose(); pMat.dispose(); coreGeo.dispose(); coreMat.dispose(); ringMat.dispose();
+      planets.forEach((p) => {
+        p.mat.map?.dispose();
+        p.mat.dispose();
+        p.moonRingMat.dispose();
+        p.moons.forEach((m) => {
+          m.mat.map?.dispose();
+          m.mat.dispose();
+        });
+      });
+      pGeo.dispose(); pMat.dispose(); coreGeo.dispose(); coreMat.dispose(); ringGeo.dispose(); ringMat.dispose(); moonRingGeo.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
     };
@@ -266,7 +389,7 @@ export default function Scene() {
         style={{ opacity: 0, transition: "opacity 250ms ease" }}
       >
         <span ref={tipName} className="mr-2 text-[13px] font-normal text-white" />
-        <span ref={tipKind} className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400" />
+        <span ref={tipKind} className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/80" />
       </div>
     </>
   );
