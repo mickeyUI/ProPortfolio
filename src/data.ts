@@ -763,6 +763,7 @@ export const projects: Project[] = [
     name: "ZenaOne (NewsApp)",
     category: "Mobile Development",
     startedAt: "Jul 14, 2026",
+    image: "/project-preview/zenaone.jpeg",
     description:
       "A cross-platform mobile news app built with React Native, Expo, TypeScript, and Firebase — featuring a breaking news carousel, personalized feeds, bookmarks, search, push notifications, and Google Sign-In.",
     problem:
